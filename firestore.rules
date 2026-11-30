@@ -1,0 +1,151 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidSlug(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen && val.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isValidStudyMaterial(data) {
+      return data.keys().hasAll([
+          'subjectId', 'chapterId', 'examType', 'itemType',
+          'title', 'content', 'answer', 'year', 'marks',
+          'imageDataUrl', 'linkUrl', 'authorId', 'authorName',
+          'upvotes', 'upvotedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'subjectId', 'chapterId', 'examType', 'itemType',
+          'title', 'content', 'answer', 'year', 'marks',
+          'imageDataUrl', 'linkUrl', 'authorId', 'authorName',
+          'upvotes', 'upvotedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidSlug(data.subjectId, 50)
+        && isValidSlug(data.chapterId, 80)
+        && data.examType in ['Christmas', 'Model', 'Public']
+        && data.itemType in ['pyq', 'note', 'image', 'link']
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.content is string && data.content.size() <= 8000
+        && data.answer is string && data.answer.size() <= 8000
+        && data.year is string && data.year.size() <= 20
+        && data.marks is number && data.marks >= 0 && data.marks <= 100
+        && data.imageDataUrl is string && data.imageDataUrl.size() <= 450000
+        && (data.imageDataUrl.size() == 0 || data.imageDataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$'))
+        && data.linkUrl is string && data.linkUrl.size() <= 500
+        && (data.linkUrl.size() == 0 || data.linkUrl.matches('^https?://.+'))
+        && isValidId(data.authorId)
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 40
+        && data.upvotes is number && data.upvotes >= 0 && data.upvotes <= 10000
+        && data.upvotedBy is list && data.upvotedBy.size() <= 500
+        && (data.upvotedBy.size() == 0 || data.upvotedBy[0] is string)
+        && data.upvotes == data.upvotedBy.size()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'points', 'studiedCount',
+          'pyqsCount', 'studiedChapterIds', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'points', 'studiedCount',
+          'pyqsCount', 'studiedChapterIds', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.points is number && data.points >= 0 && data.points <= 100000
+        && data.studiedCount is number && data.studiedCount >= 0 && data.studiedCount <= 100
+        && data.pyqsCount is number && data.pyqsCount >= 0 && data.pyqsCount <= 5000
+        && data.studiedChapterIds is list && data.studiedChapterIds.size() <= 100
+        && (data.studiedChapterIds.size() == 0 || data.studiedChapterIds[0] is string)
+        && data.studiedCount == data.studiedChapterIds.size()
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Connection test document (read-only ping)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public Study Materials (PYQs, Notes, Images, Links) — name-based access, zero PII
+    match /materials/{materialId} {
+      allow get: if isValidId(materialId);
+      allow list: if resource.data.examType in ['Christmas', 'Model', 'Public'];
+
+      allow create: if isValidId(materialId)
+        && isValidStudyMaterial(incoming())
+        && incoming().upvotes == 0
+        && incoming().upvotedBy.size() == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(materialId)
+        && isValidStudyMaterial(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            incoming().upvotes == existing().upvotes
+            && incoming().upvotedBy == existing().upvotedBy
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'subjectId', 'chapterId', 'examType', 'itemType',
+              'title', 'content', 'answer', 'year', 'marks',
+              'imageDataUrl', 'linkUrl', 'authorName', 'updatedAt'
+            ])
+          )
+          ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['upvotes', 'upvotedBy', 'updatedAt'])
+            && (
+              incoming().upvotedBy.size() == existing().upvotedBy.size() + 1
+              || incoming().upvotedBy.size() == existing().upvotedBy.size() - 1
+            )
+          )
+        );
+
+      allow delete: if isValidId(materialId)
+        && existing().authorId is string;
+    }
+
+    // Public Name-Only Leaderboard — zero PII (only displayName & study counts)
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if resource.data.points >= 0;
+
+      allow create: if isValidId(userId)
+        && isValidLeaderboardProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isValidLeaderboardProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'points', 'studiedCount',
+          'pyqsCount', 'studiedChapterIds', 'updatedAt'
+        ]);
+    }
+  }
+}

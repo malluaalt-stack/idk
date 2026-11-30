@@ -1,0 +1,8 @@
+{
+  "name": "PlusTwo PYQ Vault",
+  "description": "Chapter-wise Previous Year Questions, study notes, and friends leaderboard for Accountancy, Business Studies, Economics, Computer Application, English, and Malayalam across Christmas, Model, and Public exams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

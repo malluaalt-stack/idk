@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "A Previous Year Question (PYQ), study note, snapshot image, or external resource link tied to a specific subject, chapter, and exam.",
+      "type": "object",
+      "properties": {
+        "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Slug identifier of the subject."
+        },
+        "chapterId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Slug identifier of the chapter."
+        },
+        "examType": {
+          "type": "string",
+          "enum": ["Christmas", "Model", "Public"],
+          "maxLength": 20,
+          "description": "Target exam category."
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["pyq", "note", "image", "link"],
+          "maxLength": 20,
+          "description": "Kind of uploaded study item."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Short title or question prompt heading."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 8000,
+          "description": "Full question text, study note body, or description."
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 8000,
+          "description": "Solution, marking scheme, or key points."
+        },
+        "year": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "description": "Exam year label such as 2024 or Mar 2023."
+        },
+        "marks": {
+          "type": "number",
+          "description": "Marks weightage (0 if not applicable)."
+        },
+        "imageDataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 450000,
+          "description": "Compressed base64 image snapshot or empty string."
+        },
+        "linkUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional external study link URL."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "UID of the uploading student."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public display name of the contributor."
+        },
+        "upvotes": {
+          "type": "number",
+          "description": "Number of helpful votes."
+        },
+        "upvotedBy": {
+          "type": "array",
+          "description": "UIDs of users who upvoted this item (max 500)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "subjectId",
+        "chapterId",
+        "examType",
+        "itemType",
+        "title",
+        "content",
+        "answer",
+        "year",
+        "marks",
+        "imageDataUrl",
+        "linkUrl",
+        "authorId",
+        "authorName",
+        "upvotes",
+        "upvotedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardProfile": {
+      "title": "LeaderboardProfile",
+      "description": "Public name-only study leaderboard entry for a student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Public student name displayed on the leaderboard."
+        },
+        "points": {
+          "type": "number",
+          "description": "Total study score earned from studying chapters and contributing PYQs."
+        },
+        "studiedCount": {
+          "type": "number",
+          "description": "Count of chapters marked studied."
+        },
+        "pyqsCount": {
+          "type": "number",
+          "description": "Count of PYQs and study items uploaded."
+        },
+        "studiedChapterIds": {
+          "type": "array",
+          "description": "List of studied chapter IDs (max 100)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "points",
+        "studiedCount",
+        "pyqsCount",
+        "studiedChapterIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/StudyMaterial" },
+      "description": "Shared PYQs, notes, images, and links organized by subject, chapter, and exam."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardProfile" },
+      "description": "Public name-only leaderboard entries synced from student study progress and contributions."
+    }
+  }
+}
