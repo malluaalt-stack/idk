@@ -1,0 +1,161 @@
+import { SubjectItem } from '../types/study';
+
+export const SUBJECTS: SubjectItem[] = [
+  {
+    id: 'accountancy',
+    number: 1,
+    name: 'Accountancy',
+    shortName: 'Accountancy',
+    accentHex: '#1D4ED8',
+    chapters: [
+      { id: 'acc-01', number: 1, title: 'Accounting for Not-for-Profit Organisations' },
+      { id: 'acc-02', number: 2, title: 'Accounting for Partnership Firms – Basic Concepts' },
+      { id: 'acc-03', number: 3, title: 'Reconstitution of a Partnership Firm – Admission of a Partner' },
+      { id: 'acc-04', number: 4, title: 'Reconstitution of a Partnership Firm – Retirement/Death of a Partner' },
+      { id: 'acc-05', number: 5, title: 'Dissolution of a Partnership Firm' },
+      { id: 'acc-06', number: 6, title: 'Accounting for Share Capital' },
+      { id: 'acc-07', number: 7, title: 'Issue and Redemption of Debentures' },
+      { id: 'acc-08', number: 8, title: 'Financial Statements of a Company' },
+      { id: 'acc-09', number: 9, title: 'Analysis of Financial Statements' },
+      { id: 'acc-10', number: 10, title: 'Accounting Ratios' },
+      { id: 'acc-11', number: 11, title: 'Cash Flow Statement' },
+    ],
+  },
+  {
+    id: 'business-studies',
+    number: 2,
+    name: 'Business Studies',
+    shortName: 'Business Studies',
+    accentHex: '#0F766E',
+    chapters: [
+      { id: 'bs-01', number: 1, title: 'Nature and Significance of Management' },
+      { id: 'bs-02', number: 2, title: 'Principles of Management' },
+      { id: 'bs-03', number: 3, title: 'Business Environment' },
+      { id: 'bs-04', number: 4, title: 'Planning' },
+      { id: 'bs-05', number: 5, title: 'Organising' },
+      { id: 'bs-06', number: 6, title: 'Staffing' },
+      { id: 'bs-07', number: 7, title: 'Directing' },
+      { id: 'bs-08', number: 8, title: 'Controlling' },
+      { id: 'bs-09', number: 9, title: 'Financial Management' },
+      { id: 'bs-10', number: 10, title: 'Financial Markets' },
+      { id: 'bs-11', number: 11, title: 'Marketing Management' },
+      { id: 'bs-12', number: 12, title: 'Consumer Protection' },
+    ],
+  },
+  {
+    id: 'economics',
+    number: 3,
+    name: 'Economics',
+    shortName: 'Economics',
+    accentHex: '#B45309',
+    chapters: [
+      { id: 'eco-01', number: 1, title: 'Introduction' },
+      { id: 'eco-02', number: 2, title: 'National Income Accounting' },
+      { id: 'eco-03', number: 3, title: 'Money and Banking' },
+      { id: 'eco-04', number: 4, title: 'Determination of Income and Employment' },
+      { id: 'eco-05', number: 5, title: 'Government Budget and the Economy' },
+      { id: 'eco-06', number: 6, title: 'Open Economy' },
+    ],
+  },
+  {
+    id: 'microeconomics',
+    number: 4,
+    name: 'Microeconomics',
+    shortName: 'Microeconomics',
+    accentHex: '#7C3AED',
+    chapters: [
+      { id: 'mic-01', number: 1, title: 'Introduction' },
+      { id: 'mic-02', number: 2, title: 'Theory of Consumer Behaviour' },
+      { id: 'mic-03', number: 3, title: 'Production and Costs' },
+      { id: 'mic-04', number: 4, title: 'The Theory of the Firm under Perfect Competition' },
+      { id: 'mic-05', number: 5, title: 'Market Equilibrium' },
+      { id: 'mic-06', number: 6, title: 'Non-competitive Markets' },
+    ],
+  },
+  {
+    id: 'computer-application',
+    number: 5,
+    name: 'Computer Application (Commerce)',
+    shortName: 'Computer App',
+    accentHex: '#4338CA',
+    chapters: [
+      { id: 'ca-01', number: 1, title: 'Review of C++ Programming' },
+      { id: 'ca-02', number: 2, title: 'Arrays' },
+      { id: 'ca-03', number: 3, title: 'Functions' },
+      { id: 'ca-04', number: 4, title: 'Web Technology' },
+      { id: 'ca-05', number: 5, title: 'Web Designing Using HTML' },
+      { id: 'ca-06', number: 6, title: 'Client Side Scripting Using JavaScript' },
+      { id: 'ca-07', number: 7, title: 'Web Hosting' },
+      { id: 'ca-08', number: 8, title: 'Database Management System (DBMS)' },
+      { id: 'ca-09', number: 9, title: 'Structured Query Language (SQL)' },
+      { id: 'ca-10', number: 10, title: 'Enterprise Resource Planning (ERP)' },
+      { id: 'ca-11', number: 11, title: 'Trends and Issues in ICT' },
+    ],
+  },
+  {
+    id: 'english',
+    number: 6,
+    name: 'English',
+    shortName: 'English',
+    accentHex: '#BE123C',
+    chapters: [
+      { id: 'eng-01', number: 1, title: 'The 3Ls of Empowerment' },
+      { id: 'eng-02', number: 2, title: 'Any Woman' },
+      { id: 'eng-03', number: 3, title: 'Matchbox' },
+      { id: 'eng-04', number: 4, title: 'Horegallu' },
+      { id: 'eng-05', number: 5, title: 'Mending Wall' },
+      { id: 'eng-06', number: 6, title: 'Amigo Brothers' },
+      { id: 'eng-07', number: 7, title: 'The Hour of Truth' },
+      { id: 'eng-08', number: 8, title: 'A Three Wheeled Revolution' },
+      { id: 'eng-09', number: 9, title: 'Didi' },
+      { id: 'eng-10', number: 10, title: 'Stammer' },
+      { id: 'eng-11', number: 11, title: 'When a Sapling is Planted' },
+      { id: 'eng-12', number: 12, title: 'Rice' },
+      { id: 'eng-13', number: 13, title: 'Dangers of Drug Abuse' },
+      { id: 'eng-14', number: 14, title: 'Post Early for Christmas' },
+      { id: 'eng-15', number: 15, title: 'This is Going to Hurt Just a Little Bit' },
+      { id: 'eng-16', number: 16, title: 'Crime and Punishment' },
+    ],
+  },
+  {
+    id: 'malayalam',
+    number: 7,
+    name: 'Malayalam (Second Language)',
+    shortName: 'Malayalam',
+    accentHex: '#047857',
+    chapters: [
+      // Unit 1 – എഴുത്തകം
+      { id: 'mal-01', number: 1, unit: 'Unit 1 – എഴുത്തകം', title: 'കണ്ണാടി കാണ്മോളവും' },
+      { id: 'mal-02', number: 2, unit: 'Unit 1 – എഴുത്തകം', title: 'പ്രകാശം ജലം പോലെ ആണ്' },
+      { id: 'mal-03', number: 3, unit: 'Unit 1 – എഴുത്തകം', title: 'കിരാതവൃത്തം' },
+      { id: 'mal-04', number: 4, unit: 'Unit 1 – എഴുത്തകം', title: 'അവകാശങ്ങളുടെ പ്രശ്നം' },
+      // Unit 2 – തനതിടം
+      { id: 'mal-05', number: 1, unit: 'Unit 2 – തനതിടം', title: 'കേശിനീമൊഴി' },
+      { id: 'mal-06', number: 2, unit: 'Unit 2 – തനതിടം', title: 'അഗ്നിവർണന്റെ കാലുകൾ' },
+      { id: 'mal-07', number: 3, unit: 'Unit 2 – തനതിടം', title: 'പദത്തിന്റെ പഥത്തിൽ' },
+      { id: 'mal-08', number: 4, unit: 'Unit 2 – തനതിടം', title: 'മാപ്പിളപ്പാട്ടിലെ കേരളീയത' },
+      // Unit 3 – ദർപ്പണം
+      { id: 'mal-09', number: 1, unit: 'Unit 3 – ദർപ്പണം', title: 'കൊള്ളിവാക്കല്ലാത്തൊന്നും' },
+      { id: 'mal-10', number: 2, unit: 'Unit 3 – ദർപ്പണം', title: 'ഗൗളിജന്മം' },
+      { id: 'mal-11', number: 3, unit: 'Unit 3 – ദർപ്പണം', title: 'തേങ്ങ' },
+      { id: 'mal-12', number: 4, unit: 'Unit 3 – ദർപ്പണം', title: 'ബദരിയും പരിസരങ്ങളും' },
+      { id: 'mal-13', number: 5, unit: 'Unit 3 – ദർപ്പണം', title: 'യമുനോത്രിയുടെ ഊഷ്മളതയിൽ' },
+      // Unit 4 – മാധ്യമം
+      { id: 'mal-14', number: 1, unit: 'Unit 4 – മാധ്യമം', title: 'വാങ്മയത്തിന്റെ ഹൃദയത്തുടിപ്പുകൾ' },
+      { id: 'mal-15', number: 2, unit: 'Unit 4 – മാധ്യമം', title: 'മാധ്യമവിചാരം' },
+      { id: 'mal-16', number: 3, unit: 'Unit 4 – മാധ്യമം', title: 'നവമാധ്യമങ്ങൾ ശക്തിയും സാധ്യതയും' },
+      { id: 'mal-17', number: 4, unit: 'Unit 4 – മാധ്യമം', title: 'കൈയൊപ്പില്ലാത്ത സന്ദേശം' },
+    ],
+  },
+];
+
+export const ALL_CHAPTERS_MAP = new Map(
+  SUBJECTS.flatMap((subject) =>
+    subject.chapters.map((chapter) => [
+      chapter.id,
+      { subject, chapter },
+    ])
+  )
+);
+
+export const TOTAL_CHAPTERS_COUNT = SUBJECTS.reduce((acc, s) => acc + s.chapters.length, 0);
